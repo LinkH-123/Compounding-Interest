@@ -1,72 +1,190 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compounding Interest</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=National+Park:wght@200..800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="index.css">
-    </head>
-    <body>
-        
+    <link rel="stylesheet" href="index.css?v=beginner-v1">
+    <script src="index.js?v=beginner-v1" defer></script><!-- Connects the JavaScript file to the HTML file -->
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Compounding Interest home">
+            <span>Compounding Interest</span>
+        </a>
+        <!-- Navigation menu using dropdown-->
         <nav class="navigation" aria-label="Main navigation">
-    <a class="nav-button" href="index.html">Home Page</a>
+            <a class="nav-button" href="index.html" aria-current="page">Home Page</a>
+            <details class="dropdown" name="navigation">
+                <summary>Examples</summary>
+                <div class="dropdown-menu">
+                    <a href="example1.html">Compound: final amount</a>
+                    <a href="example2.html">Compound: initial amount</a>
+                    <a href="example3.html">Continuous: final amount</a>
+                    <a href="example4.html">Continuous: initial amount</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Learn</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-compounding.html">Continuous Compounding</a>
+                    <a href="compounding-interest.html">Compounding Interest</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Calculator</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-calculator.html">Continuous Compounding</a>
+                    <a href="compound-calculator.html">Compounding Interest</a>
+                </div>
+            </details>
+        </nav>
+    </header>
 
-    <details class="dropdown" name="navigation">
-        <summary>Examples ▾</summary>
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <div class="hero-copy">
+                <h1 id="page-title">Compounding <span>Interest</span></h1>
+                <p class="introduction">
+                    Learn how compounding interest and continuous compounding work.
+                </p>
+            </div>
+            <div class="formula-slot">
+                <aside class="formula-card" id="compound-formula" aria-labelledby="compound-formula-heading">
+                    <h2 id="compound-formula-heading">Compound interest formula</h2>
+                    <div class="equation" role="math" aria-label="A equals P times the quantity one plus r divided by n, raised to the power n times t">
+                        <span aria-hidden="true"><var>A</var> = <var>P</var>(1 + <span class="fraction"><span><var>r</var></span><span><var>n</var></span></span>)<sup><var>nt</var></sup></span>
+                    </div>
+                    <dl class="formula-definitions">
+                        <div><dt><var>A</var></dt><dd>Final amount</dd></div>
+                        <div><dt><var>P</var></dt><dd>Starting amount</dd></div>
+                        <div><dt><var>r</var></dt><dd>Annual interest rate as a decimal</dd></div>
+                        <div><dt><var>n</var></dt><dd>Compounding periods per year</dd></div>
+                        <div><dt><var>t</var></dt><dd>Time in years</dd></div>
+                    </dl>
+                </aside>
+                <aside class="formula-card" id="continuous-formula" aria-labelledby="continuous-formula-heading" hidden>
+                    <h2 id="continuous-formula-heading">Continuous compounding formula</h2>
+                    <div class="equation" role="math" aria-label="A equals P times e raised to the power r times t">
+                        <span aria-hidden="true"><var>A</var> = <var>P</var>e<sup><var>rt</var></sup></span>
+                    </div>
+                    <dl class="formula-definitions">
+                        <div><dt><var>A</var></dt><dd>Final amount</dd></div>
+                        <div><dt><var>P</var></dt><dd>Starting amount</dd></div>
+                        <div><dt><var>r</var></dt><dd>Annual interest rate as a decimal</dd></div>
+                        <div><dt><var>t</var></dt><dd>Time in years</dd></div>
+                        <div><dt>e</dt><dd>Mathematical constant, about 2.71828</dd></div>
+                    </dl>
+                </aside>
+            </div>
+        </section>
 
-        <div class="dropdown-menu">
-            <a href="example1.html">Example 1</a>
-            <a href="example2.html">Example 2</a>
-            <a href="example3.html">Example 3</a>
-            <a href="example4.html">Example 4</a>
+        <div class="content-layout">
+            <aside class="topic-menu">
+                <div id="intro-menu" aria-label="Compounding introductions">
+                    <button type="button" id="compound-tab" class="topic-tab selected"
+                            aria-pressed="true" aria-controls="compound-intro"
+                            onmouseover="showCompound()" onclick="showCompound()" onfocus="showCompound()">
+                        Compounding Interest
+                    </button>
+                    <button type="button" id="continuous-tab" class="topic-tab"
+                            aria-pressed="false" aria-controls="continuous-intro"
+                            onmouseover="showContinuous()" onclick="showContinuous()" onfocus="showContinuous()">
+                        Continuous Compounding
+                    </button>
+                </div>
+            </aside>
+            <div class="intro-panels">
+                <div class="content intro-panel" id="compound-intro" role="region" aria-labelledby="compound-tab" tabindex="0">
+                    <section class="lesson">
+                        <div>
+                            <h2>What is Compounding Interest?</h2>
+                            <p>
+                                Compounding interest is the process of earning interest
+                                on both the initial principal and the accumulated
+                                interest from previous periods. It allows your
+                                investments to grow at an accelerated rate over time.
+                            </p>
+                        </div>
+                    </section>
+                    <section class="lesson">
+                        <div>
+                            <h2>How Does Compounding Work?</h2>
+                            <p>
+                                When you invest money, you earn interest on your initial
+                                investment. As time goes on, the interest earned is
+                                added to your principal, and future interest calculations
+                                are based on this new total. This compounding effect
+                                can significantly increase your wealth over time.
+                            </p>
+                            <div class="equation" role="math" aria-label="A equals P times the quantity one plus r divided by n, raised to the power n times t">
+                                <span aria-hidden="true"><var>A</var> = <var>P</var>(1 + <span class="fraction"><span><var>r</var></span><span><var>n</var></span></span>)<sup><var>nt</var></sup></span>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="lesson example-lesson">
+                        <div>
+                            <h2>Example of Compounding Interest</h2>
+                            <p>
+                                For example, if you invest $1,000 at an annual interest
+                                rate of 5%, compounded annually, after one year you
+                                would earn $50 in interest. In the second year, you
+                                would earn interest on both your original $1,000 and
+                                the $50 interest from the first year, resulting in a
+                                total of $1,102.50 after two years.
+                            </p>
+                            <div class="worked-equation" role="math" aria-label="A equals one thousand times one point zero five squared, which equals one thousand one hundred two dollars and fifty cents">
+                                <span aria-hidden="true"><var>A</var> = 1,000(1.05)<sup>2</sup></span>
+                                <span aria-hidden="true">= $1,102.50</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <div class="content intro-panel" id="continuous-intro" role="region" aria-labelledby="continuous-tab" tabindex="0" hidden>
+                    <section class="lesson">
+                        <div>
+                            <h2>What is Continuous Compounding?</h2>
+                            <p>
+                                Continuous compounding models interest being added at
+                                every instant, rather than at fixed intervals such as
+                                monthly or yearly. Interest keeps building on both
+                                the starting amount and the growth already earned.
+                            </p>
+                        </div>
+                    </section>
+                    <section class="lesson">
+                        <div>
+                            <h2>How Does Continuous Compounding Work?</h2>
+                            <p>
+                                The formula is A = Pe<sup>rt</sup>. A is the final
+                                amount, P is the starting amount, r is the annual interest rate written as a
+                                decimal, and t is the time in years. The number e is
+                                a mathematical constant, approximately 2.71828.
+                            </p>
+                            <div class="equation" role="math" aria-label="A equals P times e raised to the power r times t">
+                                <span aria-hidden="true"><var>A</var> = <var>P</var>e<sup><var>rt</var></sup></span>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="lesson example-lesson">
+                        <div>
+                            <h2>Example of Continuous Compounding</h2>
+                            <p>
+                                With $1,000 at an annual interest rate of 5%,
+                                compounded continuously for two years, the total is
+                                1,000 × e<sup>0.05 × 2</sup>, or about $1,105.17.
+                                That includes $105.17 in interest.
+                            </p>
+                            <div class="worked-equation" role="math" aria-label="A equals one thousand times e raised to zero point zero five times two, approximately one thousand one hundred five dollars and seventeen cents">
+                                <span aria-hidden="true"><var>A</var> = 1,000e<sup>0.05 × 2</sup></span>
+                                <span aria-hidden="true">≈ $1,105.17</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
         </div>
-    </details>
-
-    <details class="dropdown" name="navigation">
-        <summary>Learn ▾</summary>
-
-        <div class="dropdown-menu">
-            <a href="continuous-compounding.html">
-                Continuous Compounding
-            </a>
-            <a href="compounding-interest.html">
-                Compounding Interest
-            </a>
-        </div>
-    </details>
-
-    <details class="dropdown" name="navigation">
-    <summary>Calculator ▾</summary>
-
-    <div class="dropdown-menu">
-        <a href="continuous-calculator.html">Continuous Compounding</a>
-        <a href="compound-calculator.html">Compounding Interest</a>
-    </div>
-</details>
-</nav>
-        <div class="title">
-            <h1>Compounding Interest</h1>
-        </div>
-
-        <div class="introduction">
-            <h2>Welcome to the Compounding Interest Calculator! This page would include the calculator for compounding interest and continuous compounding.</h2>
-        </div>
-
-        <div class="content">
-            <h2>What is Compounding Interest?</h2>
-            <p>Compounding interest is the process of earning interest on both the initial principal and the accumulated interest from previous periods. It allows your investments to grow at an accelerated rate over time.</p>
-
-            <h2>How Does Compounding Work?</h2>
-            <p>When you invest money, you earn interest on your initial investment. As time goes on, the interest earned is added to your principal, and future interest calculations are based on this new total. This compounding effect can significantly increase your wealth over time.</p>
-
-            <h2>Example of Compounding Interest</h2>
-            <p>For example, if you invest $1,000 at an annual interest rate of 5%, after one year, you would earn $50 in interest. In the second year, you would earn interest not only on your original $1,000 but also on the $50 interest from the first year, resulting in a total of $1,102.50 after two years.</p>
-        </div>
-    </body>
-
+    </main>
+</body>
 </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A continuous compounding practice question: find the final amount after four years at 6% annual interest.">
+    <title>Continuous Compounding: Final Amount | Compounding Interest</title>
+    <link rel="stylesheet" href="index.css?v=beginner-v1">
+    <link rel="stylesheet" href="examples.css?v=beginner-v1">
+    <script src="examples.js?v=beginner-v1" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Compounding Interest home">
+            <span>Compounding Interest</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-button" href="index.html">Home Page</a>
+            <details class="dropdown current-section" name="navigation">
+                <summary>Examples</summary>
+                <div class="dropdown-menu">
+                    <a href="example1.html">Compound: final amount</a>
+                    <a href="example2.html">Compound: initial amount</a>
+                    <a href="example3.html" aria-current="page">Continuous: final amount</a>
+                    <a href="example4.html">Continuous: initial amount</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Learn</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-compounding.html">Continuous Compounding</a>
+                    <a href="compounding-interest.html">Compounding Interest</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Calculator</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-calculator.html">Continuous Compounding</a>
+                    <a href="compound-calculator.html">Compounding Interest</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="examples-page">
+        <section class="example-box" aria-labelledby="page-title">
+            <h1 id="page-title">Continuous Compounding</h1>
+            <p class="example-subtitle">Find the final amount</p>
+            <p class="example-question">
+                You deposit $1,500 in an account earning 6% annual interest,
+                compounded continuously. What will the final amount be after four years?
+            </p>
+            <dl class="example-values">
+                <div><dt><var>P</var></dt><dd>$1,500</dd></div>
+                <div><dt><var>r</var></dt><dd>6% annually</dd></div>
+                <div><dt><var>t</var></dt><dd>4 years</dd></div>
+            </dl>
+
+            <form class="example-practice" onsubmit="checkAnswer(event, 1906.87)">
+                <label for="answer-input">Your final amount ($)</label>
+                <p id="answer-hint">Round your answer to the nearest cent.</p>
+                <div class="answer-entry">
+                    <input id="answer-input" name="answer" oninput="clearFeedback()" type="number" inputmode="decimal" step="0.01" min="0.01" required aria-describedby="answer-hint answer-feedback">
+                    <button type="submit">Check answer</button>
+                </div>
+                <p id="answer-feedback" class="answer-feedback" role="status" aria-live="polite"></p>
+            </form>
+
+            <details class="solution-disclosure">
+                <summary>Show worked solution</summary>
+                <div class="solution-content">
+                    <section class="example-solution" aria-labelledby="solution-heading">
+                        <h2 id="solution-heading">Worked solution</h2>
+                        <ol class="solution-steps">
+                            <li>
+                                Use the continuous compounding formula.
+                                <div class="example-equation" role="math" aria-label="A equals P times e raised to the power r times t">
+                                    <span aria-hidden="true"><var>A</var> = <var>P</var>e<sup><var>rt</var></sup></span>
+                                </div>
+                            </li>
+                            <li>
+                                Substitute the values, writing 6% as 0.06.
+                                <div class="example-equation" role="math" aria-label="A equals one thousand five hundred times e raised to zero point zero six times four">
+                                    <span aria-hidden="true"><var>A</var> = 1,500e<sup>0.06 × 4</sup></span>
+                                </div>
+                            </li>
+                            <li>
+                                Calculate and round the final amount to the nearest cent.
+                                <div class="example-equation" role="math" aria-label="A equals one thousand five hundred times e raised to zero point two four, approximately one thousand nine hundred six dollars and eighty-seven cents">
+                                    <span aria-hidden="true"><var>A</var> = 1,500e<sup>0.24</sup> ≈ $1,906.87</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </section>
+                    <p class="example-answer">Final amount: <strong>$1,906.87</strong></p>
+                    <p class="example-conclusion">After four years, the account will have a balance of $1,906.87.</p>
+                </div>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

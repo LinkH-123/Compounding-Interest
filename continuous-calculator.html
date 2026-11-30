@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate the final amount using the continuous compounding formula.">
+    <title>Continuous Compounding Calculator | Compounding Interest</title>
+    <link rel="stylesheet" href="index.css?v=beginner-v1">
+    <link rel="stylesheet" href="calculator.css?v=beginner-v1">
+    <script src="calculator.js?v=beginner-v1" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Compounding Interest home">
+            <span>Compounding Interest</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-button" href="index.html">Home Page</a>
+            <details class="dropdown" name="navigation">
+                <summary>Examples</summary>
+                <div class="dropdown-menu">
+                    <a href="example1.html">Compound: final amount</a>
+                    <a href="example2.html">Compound: initial amount</a>
+                    <a href="example3.html">Continuous: final amount</a>
+                    <a href="example4.html">Continuous: initial amount</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Learn</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-compounding.html">Continuous Compounding</a>
+                    <a href="compounding-interest.html">Compounding Interest</a>
+                </div>
+            </details>
+            <details class="dropdown current-section" name="navigation">
+                <summary>Calculator</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-calculator.html" aria-current="page">Continuous Compounding</a>
+                    <a href="compound-calculator.html">Compounding Interest</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="calculator-page">
+        <section class="calculator-box" aria-labelledby="page-title">
+            <h1 id="page-title" class="calculator-title">Continuous Compounding Calculator</h1>
+            <p class="calculator-instruction">Enter the values below to calculate the final amount.</p>
+            <div class="calculator-formula" role="math" aria-label="A equals P times e raised to the power r times t">
+                <span aria-hidden="true"><var>A</var> = <var>P</var>e<sup class="formula-power"><var>rt</var></sup></span>
+            </div>
+            <form id="calculator-form">
+                <div class="calculator-fields">
+                    <div class="calculator-field">
+                        <label class="field-label" for="value-P">Starting amount (P)</label>
+                        <input class="field-input" type="number" id="value-P" name="P" inputmode="decimal" step="any" min="0" required>
+                    </div>
+                    <div class="calculator-field">
+                        <label class="field-label" for="value-r">Annual interest rate (%) (r)</label>
+                        <input class="field-input" type="number" id="value-r" name="r" inputmode="decimal" step="any" aria-describedby="rate-hint" required>
+                        <p id="rate-hint" class="field-hint">Enter 5 for 5%.</p>
+                    </div>
+                    <div class="calculator-field">
+                        <label class="field-label" for="value-t">Time in years (t)</label>
+                        <input class="field-input" type="number" id="value-t" name="t" inputmode="decimal" step="any" min="0" required>
+                    </div>
+                </div>
+                <div class="calculator-actions">
+                    <button type="submit" id="calculate-button" class="calculator-button calculate-button">Calculate final amount</button>
+                    <button type="reset" class="calculator-button reset-button">Clear</button>
+                </div>
+            </form>
+            <section id="calculator-result" class="calculator-result" aria-labelledby="result-heading" hidden>
+                <h2 id="result-heading" class="result-title">Final amount (A)</h2>
+                <output id="result-value" class="result-value" aria-live="polite"></output>
+                <p id="result-note" class="result-note">Rounded to the nearest cent.</p>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

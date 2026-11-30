@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A compound interest practice question: find the initial amount.">
+    <title>Find the initial amount | Compounding Interest Example</title>
+    <link rel="stylesheet" href="index.css?v=beginner-v1">
+    <link rel="stylesheet" href="examples.css?v=beginner-v1">
+    <script src="examples.js?v=beginner-v1" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Compounding Interest home">
+            <span>Compounding Interest</span>
+        </a>
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-button" href="index.html">Home Page</a>
+            <details class="dropdown current-section" name="navigation">
+                <summary>Examples</summary>
+                <div class="dropdown-menu">
+                    <a href="example1.html">Compound: final amount</a>
+                    <a href="example2.html" aria-current="page">Compound: initial amount</a>
+                    <a href="example3.html">Continuous: final amount</a>
+                    <a href="example4.html">Continuous: initial amount</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Learn</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-compounding.html">Continuous Compounding</a>
+                    <a href="compounding-interest.html">Compounding Interest</a>
+                </div>
+            </details>
+            <details class="dropdown" name="navigation">
+                <summary>Calculator</summary>
+                <div class="dropdown-menu">
+                    <a href="continuous-calculator.html">Continuous Compounding</a>
+                    <a href="compound-calculator.html">Compounding Interest</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main class="examples-page">
+        <section class="example-box" aria-labelledby="page-title">
+            <h1 id="page-title">Compounding Interest</h1>
+            <p class="example-subtitle">Find the initial amount</p>
+            <p class="example-question">You want an investment to grow to $5,000 in 5 years at an annual interest rate of 4%, compounded monthly. How much should you invest initially?</p>
+            <dl class="example-values">
+                <div><dt><var>A</var></dt><dd>$5,000</dd></div>
+                <div><dt><var>r</var></dt><dd>4% per year = 0.04</dd></div>
+                <div><dt><var>n</var></dt><dd>12 times per year (monthly)</dd></div>
+                <div><dt><var>t</var></dt><dd>5 years</dd></div>
+            </dl>
+            <form class="example-practice" onsubmit="checkAnswer(event, 4095.02)">
+                <label for="answer-input">Your initial amount ($)</label>
+                <p id="answer-hint">Round your answer to the nearest cent.</p>
+                <div class="answer-entry">
+                    <input id="answer-input" name="answer" oninput="clearFeedback()" type="number" inputmode="decimal" step="0.01" min="0.01" required aria-describedby="answer-hint answer-feedback">
+                    <button type="submit">Check answer</button>
+                </div>
+                <p id="answer-feedback" class="answer-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <details class="solution-disclosure">
+                <summary>Show worked solution</summary>
+                <div class="solution-content">
+                    <section class="example-solution" aria-labelledby="solution-heading">
+                        <h2 id="solution-heading">Worked solution</h2>
+                        <ol class="solution-steps">
+                            <li>
+                                <p>Rearrange the compound interest formula to find the initial amount.</p>
+                                <div class="example-equation" role="math" aria-label="P equals A divided by the quantity one plus r divided by n, raised to n times t">
+                                    <span aria-hidden="true"><var>P</var> = <var>A</var> ÷ (1 + <var>r</var> / <var>n</var>)<sup><var>nt</var></sup></span>
+                                </div>
+                            </li>
+                            <li>
+                                <p>Substitute the given values.</p>
+                                <div class="example-equation" role="math" aria-label="P equals five thousand divided by the quantity one plus zero point zero four divided by twelve, raised to twelve times five">
+                                    <span aria-hidden="true"><var>P</var> = 5,000 ÷ (1 + 0.04 / 12)<sup>12 × 5</sup></span>
+                                </div>
+                            </li>
+                            <li>
+                                <p>Calculate and round the initial amount to the nearest cent.</p>
+                                <div class="example-equation" role="math" aria-label="P equals five thousand divided by the quantity one plus zero point zero four divided by twelve, raised to sixty, approximately four thousand ninety-five dollars and two cents">
+                                    <span aria-hidden="true"><var>P</var> = 5,000 ÷ (1 + 0.04 / 12)<sup>60</sup> ≈ $4,095.02</span>
+                                </div>
+                            </li>
+                        </ol>
+                    </section>
+                    <p class="example-answer">Initial amount: <strong>$4,095.02</strong></p>
+                    <p class="example-conclusion">You should invest approximately $4,095.02 initially to reach $5,000 after 5 years.</p>
+                </div>
+            </details>
+        </section>
+    </main>
+</body>
+</html>

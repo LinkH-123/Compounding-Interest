@@ -1,0 +1,188 @@
+/* The page and the mint question box. */
+.examples-page {
+    max-width: 900px;
+    margin: auto;
+    padding: 24px;
+}
+
+.example-box {
+    padding: 32px;
+    border-radius: 12px;
+    background-color: #d7f2e4;
+}
+
+.example-box h1 {
+    margin: 0;
+    font-size: 36px;
+    text-align: center;
+}
+
+.example-subtitle {
+    margin: 12px 0 28px;
+    color: #45665f;
+    font-size: 20px;
+    text-align: center;
+}
+
+.example-question {
+    margin-bottom: 24px;
+    font-size: 18px;
+}
+
+.example-values {
+    margin: 0 0 24px;
+    padding: 20px;
+    border-radius: 6px;
+    background-color: #f2fcf7;
+}
+
+.example-values div {
+    margin: 8px 0;
+}
+
+.example-values dt {
+    display: inline;
+    margin-right: 12px;
+    font-weight: bold;
+}
+
+.example-values dd {
+    display: inline;
+    margin: 0;
+}
+
+/* The answer input and the Check answer button. */
+.example-practice label {
+    display: block;
+    font-weight: bold;
+}
+
+#answer-hint {
+    margin: 4px 0 12px;
+    color: #45665f;
+}
+
+.answer-entry input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #91b5a3;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #123e3a;
+    font: inherit;
+}
+
+.answer-entry input:focus {
+    outline: 3px solid #087d79;
+    outline-offset: 3px;
+}
+
+.answer-entry button {
+    margin-top: 12px;
+    padding: 12px 20px;
+    border: 1px solid #123e3a;
+    border-radius: 6px;
+    background-color: #123e3a;
+    color: #ffffff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.answer-entry button:hover {
+    background-color: #236c62;
+}
+
+.answer-feedback {
+    min-height: 28px;
+    margin: 12px 0;
+}
+
+.correct {
+    color: #175b40;
+    font-weight: bold;
+}
+
+.incorrect {
+    color: #852a20;
+}
+
+/* The worked solution stays closed until the student opens it. */
+.solution-disclosure {
+    border-top: 1px solid #a6cbbb;
+}
+
+.solution-disclosure summary {
+    padding: 16px 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.solution-content {
+    padding-top: 8px;
+}
+
+.example-solution h2 {
+    margin: 0 0 16px;
+    font-size: 24px;
+}
+
+.solution-steps {
+    padding-left: 24px;
+}
+
+.solution-steps li {
+    margin-bottom: 20px;
+    padding-left: 4px;
+}
+
+.solution-steps p {
+    margin: 0;
+}
+
+.example-equation {
+    margin-top: 8px;
+    font-size: 22px;
+    line-height: 2;
+}
+
+.example-equation sup {
+    font-size: 14px;
+}
+
+.example-answer {
+    margin: 28px 0 0;
+    padding: 20px;
+    border: 1px solid #9acac1;
+    border-radius: 8px;
+    background-color: #d6f1ef;
+}
+
+.example-answer strong {
+    display: block;
+    font-size: 32px;
+}
+
+.example-conclusion {
+    margin-top: 12px;
+    color: #45665f;
+}
+
+/* Smaller spacing and text on phones. */
+@media (max-width: 600px) {
+    .examples-page {
+        padding: 16px;
+    }
+
+    .example-box {
+        padding: 20px;
+    }
+
+    .example-box h1 {
+        font-size: 30px;
+    }
+
+    .example-equation {
+        font-size: 18px;
+    }
+}

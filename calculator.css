@@ -1,0 +1,124 @@
+/* Page layout */
+.calculator-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;/* Add some padding around the content */
+}
+
+.calculator-box {
+    background-color: #d7f2e4;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.calculator-title {
+    margin: 0 0 15px;
+    font-size: 30px;
+    line-height: 38px;
+    letter-spacing: normal;
+    text-align: center;
+}
+
+.calculator-instruction {
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.current-section {
+    background-color: #d7f2e4;
+    border-radius: 6px;
+}
+
+.calculator-formula {
+    background-color: #f2fcf7;
+    padding: 15px;
+    margin-bottom: 25px;
+    border-radius: 5px;
+    font-size: 26px;
+    line-height: 48px;
+    text-align: center;
+}
+
+.formula-power {
+    font-size: 16px;
+}
+
+/* Each input is on its own line. */
+.calculator-field {
+    margin-bottom: 15px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.field-input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #91b5a3;
+    border-radius: 5px;
+    background-color: #ffffff;
+    color: #123e3a;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.field-hint {
+    margin: 5px 0;
+    color: #45665f;
+    font-size: 14px;
+}
+
+/* Buttons and result */
+.calculator-button {
+    display: block;
+    width: 100%;
+    padding: 12px 18px;
+    margin-top: 10px;
+    border: 1px solid #123e3a;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.calculate-button {
+    background-color: #123e3a;
+    color: #ffffff;
+}
+
+.calculate-button:hover {
+    background-color: #20594e;
+}
+
+.reset-button {
+    background-color: #ffffff;
+    color: #123e3a;
+}
+
+.calculator-result {
+    background-color: #d6f1ef;
+    padding: 20px;
+    margin-top: 25px;
+    border: 1px solid #9acac1;
+    border-radius: 5px;
+}
+
+.result-title {
+    margin: 0 0 10px;
+    font-size: 18px;
+}
+
+.result-value {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    word-wrap: break-word;
+}
+
+.result-note {
+    margin: 10px 0 0;
+    color: #45665f;
+}

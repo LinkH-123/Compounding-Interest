@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Page information: text encoding, small-screen sizing, description, and browser-tab title. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Calculate the final amount using the compound interest formula.">
     <title>Compounding Interest Calculator | Compounding Interest</title>
+    <!-- Load the shared site styles and the styles for this type of page. -->
     <link rel="stylesheet" href="index.css?v=beginner-v1">
     <link rel="stylesheet" href="calculator.css?v=beginner-v1">
+    <!-- Run the calculator code after the page HTML has loaded. -->
     <script src="calculator.js?v=beginner-v1" defer></script>
 </head>
 <body>
@@ -14,6 +17,7 @@
         <a class="brand" href="index.html" aria-label="Compounding Interest home">
             <span>Compounding Interest</span>
         </a>
+        <!-- Use these links and dropdown menus to move around the website. -->
         <nav class="navigation" aria-label="Main navigation">
             <a class="nav-button" href="index.html">Home Page</a>
             <details class="dropdown" name="navigation">
@@ -33,6 +37,7 @@
                 </div>
             </details>
             <details class="dropdown current-section" name="navigation">
+                <!-- Open this menu to choose a calculator. -->
                 <summary>Calculator</summary>
                 <div class="dropdown-menu">
                     <a href="continuous-calculator.html">Continuous Compounding</a>
@@ -42,38 +47,47 @@
         </nav>
     </header>
 
+    <!-- The main content contains the formula, number inputs, and calculated result. -->
     <main class="calculator-page">
+        <!-- Keep the calculator content inside one green box. -->
         <section class="calculator-box" aria-labelledby="page-title">
             <h1 id="page-title" class="calculator-title">Compounding Interest Calculator</h1>
             <p class="calculator-instruction">Enter the values below to calculate the final amount.</p>
+            <!-- Show the formula. The aria-label reads the equation for screen-reader users. -->
             <div class="calculator-formula" role="math" aria-label="A equals P times the quantity one plus r divided by n, raised to the power n times t">
                 <span aria-hidden="true"><var>A</var> = <var>P</var>(1 + <span class="fraction"><span><var>r</var></span><span><var>n</var></span></span>)<sup class="formula-power"><var>nt</var></sup></span>
             </div>
+            <!-- Collect the known values. Required inputs must be filled in before the form submits. -->
             <form id="calculator-form">
                 <div class="calculator-fields">
                     <div class="calculator-field">
                         <label class="field-label" for="value-P">Starting amount (P)</label>
                         <input class="field-input" type="number" id="value-P" name="P" inputmode="decimal" step="any" min="0" required>
                     </div>
+                    <!-- Enter the annual rate as a percentage, such as 5 for 5%. -->
                     <div class="calculator-field">
                         <label class="field-label" for="value-r">Annual interest rate (%) (r)</label>
                         <input class="field-input" type="number" id="value-r" name="r" inputmode="decimal" step="any" aria-describedby="rate-hint" required>
                         <p id="rate-hint" class="field-hint">Enter 5 for 5%.</p>
                     </div>
+                    <!-- Enter how many years the money will grow. -->
                     <div class="calculator-field">
                         <label class="field-label" for="value-t">Time in years (t)</label>
                         <input class="field-input" type="number" id="value-t" name="t" inputmode="decimal" step="any" min="0" required>
                     </div>
+                    <!-- Enter how many times interest is added each year. -->
                     <div class="calculator-field">
                         <label class="field-label" for="value-n">Compounding periods per year (n)</label>
                         <input class="field-input" type="number" id="value-n" name="n" inputmode="decimal" step="1" min="1" required>
                     </div>
                 </div>
+                <!-- Calculate submits the form. Clear resets the inputs and hides the old result. -->
                 <div class="calculator-actions">
                     <button type="submit" id="calculate-button" class="calculator-button calculate-button">Calculate final amount</button>
                     <button type="reset" class="calculator-button reset-button">Clear</button>
                 </div>
             </form>
+            <!-- Keep the result hidden until JavaScript calculates it. The output announces updated answers. -->
             <section id="calculator-result" class="calculator-result" aria-labelledby="result-heading" hidden>
                 <h2 id="result-heading" class="result-title">Final amount (A)</h2>
                 <output id="result-value" class="result-value" aria-live="polite"></output>

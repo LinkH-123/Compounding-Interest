@@ -1,34 +1,40 @@
-/* The page and the mint question box. */
+
+/* Center the practice page and leave space around its edges. */
 .examples-page {
-    max-width: 900px;
+    max-width: 900px; /* Stop the page from becoming too wide. */
     margin: auto;
     padding: 24px;
 }
 
+/* Put the question inside a rounded mint green box. */
 .example-box {
     padding: 32px;
     border-radius: 12px;
     background-color: #d7f2e4;
 }
 
+/* Make the main title large and centered. */
 .example-box h1 {
     margin: 0;
     font-size: 36px;
     text-align: center;
 }
 
+/* Place the instruction below the title. */
 .example-subtitle {
-    margin: 12px 0 28px;
+    margin: 12px 0 28px; /* Set the top, side, and bottom spacing. */
     color: #45665f;
     font-size: 20px;
     text-align: center;
 }
 
+/* Give the word problem room before the list of values. */
 .example-question {
     margin-bottom: 24px;
     font-size: 18px;
 }
 
+/* Put the known values on a pale green background. */
 .example-values {
     margin: 0 0 24px;
     padding: 20px;
@@ -36,32 +42,38 @@
     background-color: #f2fcf7;
 }
 
+/* Separate each row of given values. */
 .example-values div {
     margin: 8px 0;
 }
 
+/* Keep the variable label beside its value. */
 .example-values dt {
     display: inline;
     margin-right: 12px;
     font-weight: bold;
 }
 
+/* Keep the value on the same line as its variable. */
 .example-values dd {
     display: inline;
     margin: 0;
 }
 
-/* The answer input and the Check answer button. */
+
+/* Put the answer label on its own line. */
 .example-practice label {
     display: block;
     font-weight: bold;
 }
 
+/* Add space around the rounding hint. */
 #answer-hint {
     margin: 4px 0 12px;
     color: #45665f;
 }
 
+/* Make the answer box fill the available width. */
 .answer-entry input {
     display: block;
     width: 100%;
@@ -70,14 +82,16 @@
     border-radius: 6px;
     background-color: #ffffff;
     color: #123e3a;
-    font: inherit;
+    font: inherit; /* Use the same font as the rest of the page. */
 }
 
+/* Show a clear outline when the answer box is selected. */
 .answer-entry input:focus {
     outline: 3px solid #087d79;
-    outline-offset: 3px;
+    outline-offset: 3px; /* Leave a gap between the box and its outline. */
 }
 
+/* Style the Check answer button. */
 .answer-entry button {
     margin-top: 12px;
     padding: 12px 20px;
@@ -89,67 +103,81 @@
     cursor: pointer;
 }
 
+/* Change the button color when the mouse is over it. */
 .answer-entry button:hover {
     background-color: #236c62;
 }
 
+/* Reserve space for the answer feedback. */
 .answer-feedback {
     min-height: 28px;
     margin: 12px 0;
 }
 
+/* Show correct feedback in dark green. */
 .correct {
     color: #175b40;
     font-weight: bold;
 }
 
+/* Show incorrect feedback in dark red. */
 .incorrect {
     color: #852a20;
 }
 
-/* The worked solution stays closed until the student opens it. */
+
+/* Separate the worked solution from the answer form. */
 .solution-disclosure {
     border-top: 1px solid #a6cbbb;
 }
 
+/* Make the solution heading easy to click. */
 .solution-disclosure summary {
     padding: 16px 0;
     font-weight: bold;
     cursor: pointer;
 }
 
+/* Add space above the opened solution. */
 .solution-content {
     padding-top: 8px;
 }
 
+/* Set the size and spacing of the Worked solution title. */
 .example-solution h2 {
     margin: 0 0 16px;
     font-size: 24px;
 }
 
+/* Leave room on the left for the step numbers. */
 .solution-steps {
     padding-left: 24px;
 }
 
+/* Separate the numbered calculation steps. */
 .solution-steps li {
     margin-bottom: 20px;
     padding-left: 4px;
 }
 
+/* Remove extra space around the step instructions. */
 .solution-steps p {
     margin: 0;
 }
 
+/* Make each equation easy to read. */
 .example-equation {
     margin-top: 8px;
     font-size: 22px;
-    line-height: 2;
+    line-height: 2; /* Leave room for raised exponents. */
 }
 
+/* Make the raised exponent smaller than the main numbers. */
 .example-equation sup {
     font-size: 14px;
 }
 
+/* Highlight the answer in an aqua box. */
 .example-answer {
     margin: 28px 0 0;
     padding: 20px;
@@ -158,30 +186,37 @@
     background-color: #d6f1ef;
 }
 
+/* Put the final amount on its own line in larger text. */
 .example-answer strong {
     display: block;
     font-size: 32px;
 }
 
+/* Add space before the sentence that answers the question. */
 .example-conclusion {
     margin-top: 12px;
     color: #45665f;
 }
 
-/* Smaller spacing and text on phones. */
+
+/* Use these smaller sizes when the screen is 600 pixels wide or less. */
 @media (max-width: 600px) {
+    /* Use less space around the page on a phone. */
     .examples-page {
         padding: 16px;
     }
 
+    /* Use less space inside the question box on a phone. */
     .example-box {
         padding: 20px;
     }
 
+    /* Use a smaller title on a phone. */
     .example-box h1 {
         font-size: 30px;
     }
 
+    /* Use smaller equations on a phone. */
     .example-equation {
         font-size: 18px;
     }

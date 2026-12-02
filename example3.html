@@ -1,21 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Set the text encoding, phone layout, and page description. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A continuous compounding practice question: find the final amount after four years at 6% annual interest.">
     <title>Continuous Compounding: Final Amount | Compounding Interest</title>
+    <!-- Load the shared colors, font, and navigation styles. -->
     <link rel="stylesheet" href="index.css?v=beginner-v1">
+    <!-- Load the styles for practice questions and worked solutions. -->
     <link rel="stylesheet" href="examples.css?v=beginner-v1">
+    <!-- Load answer checking after the page HTML has been read. -->
     <script src="examples.js?v=beginner-v1" defer></script>
 </head>
 <body>
+    <!-- The header contains the site name and navigation. -->
     <header class="site-header">
         <a class="brand" href="index.html" aria-label="Compounding Interest home">
             <span>Compounding Interest</span>
         </a>
         <nav class="navigation" aria-label="Main navigation">
             <a class="nav-button" href="index.html">Home Page</a>
+            <!-- This menu links to all four questions. aria-current marks this page. -->
             <details class="dropdown current-section" name="navigation">
                 <summary>Examples</summary>
                 <div class="dropdown-menu">
@@ -46,44 +52,55 @@
         <section class="example-box" aria-labelledby="page-title">
             <h1 id="page-title">Continuous Compounding</h1>
             <p class="example-subtitle">Find the final amount</p>
+            <!-- Describe the problem before showing the given values. -->
             <p class="example-question">
                 You deposit $1,500 in an account earning 6% annual interest,
                 compounded continuously. What will the final amount be after four years?
             </p>
+            <!-- List each known variable and its value. dt is the label; dd is the value. -->
             <dl class="example-values">
                 <div><dt><var>P</var></dt><dd>$1,500</dd></div>
                 <div><dt><var>r</var></dt><dd>6% annually</dd></div>
                 <div><dt><var>t</var></dt><dd>4 years</dd></div>
             </dl>
 
+            <!-- Submitting the form checks the answer against the number passed to checkAnswer. -->
             <form class="example-practice" onsubmit="checkAnswer(event, 1906.87)">
+                <!-- Connect this label to the answer input with matching for and id values. -->
                 <label for="answer-input">Your final amount ($)</label>
                 <p id="answer-hint">Round your answer to the nearest cent.</p>
                 <div class="answer-entry">
+                    <!-- Require a positive amount in cents. Clear old feedback when the number changes. -->
                     <input id="answer-input" name="answer" oninput="clearFeedback()" type="number" inputmode="decimal" step="0.01" min="0.01" required aria-describedby="answer-hint answer-feedback">
                     <button type="submit">Check answer</button>
                 </div>
+                <!-- JavaScript writes feedback here. aria-live lets screen readers announce it. -->
                 <p id="answer-feedback" class="answer-feedback" role="status" aria-live="polite"></p>
             </form>
 
+            <!-- Keep the solution closed until the student clicks Show worked solution. -->
             <details class="solution-disclosure">
                 <summary>Show worked solution</summary>
                 <div class="solution-content">
                     <section class="example-solution" aria-labelledby="solution-heading">
                         <h2 id="solution-heading">Worked solution</h2>
+                        <!-- Show each calculation in a numbered list. sup displays an exponent. -->
                         <ol class="solution-steps">
+                            <!-- Start with the formula for this problem. -->
                             <li>
                                 Use the continuous compounding formula.
                                 <div class="example-equation" role="math" aria-label="A equals P times e raised to the power r times t">
                                     <span aria-hidden="true"><var>A</var> = <var>P</var>e<sup><var>rt</var></sup></span>
                                 </div>
                             </li>
+                            <!-- Put the given values into the formula. -->
                             <li>
                                 Substitute the values, writing 6% as 0.06.
                                 <div class="example-equation" role="math" aria-label="A equals one thousand five hundred times e raised to zero point zero six times four">
                                     <span aria-hidden="true"><var>A</var> = 1,500e<sup>0.06 × 4</sup></span>
                                 </div>
                             </li>
+                            <!-- Calculate the amount and round only the final answer. -->
                             <li>
                                 Calculate and round the final amount to the nearest cent.
                                 <div class="example-equation" role="math" aria-label="A equals one thousand five hundred times e raised to zero point two four, approximately one thousand nine hundred six dollars and eighty-seven cents">
@@ -92,7 +109,9 @@
                             </li>
                         </ol>
                     </section>
+                    <!-- Highlight the final answer after the calculation steps. -->
                     <p class="example-answer">Final amount: <strong>$1,906.87</strong></p>
+                    <!-- Answer the original question in a full sentence. -->
                     <p class="example-conclusion">After four years, the account will have a balance of $1,906.87.</p>
                 </div>
             </details>

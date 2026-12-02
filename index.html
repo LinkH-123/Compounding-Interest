@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Allow the page to display symbols and other text characters correctly. -->
     <meta charset="UTF-8">
+    <!-- Match the page width to the device so the small-screen CSS can work. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compounding Interest</title>
+    <!-- Load the shared page styles and the home page styles. -->
     <link rel="stylesheet" href="index.css?v=beginner-v1">
     <script src="index.js?v=beginner-v1" defer></script><!-- Connects the JavaScript file to the HTML file -->
 </head>
 <body>
+    <!-- Show the site name and the navigation used on every page. -->
     <header class="site-header">
         <a class="brand" href="index.html" aria-label="Compounding Interest home">
             <span>Compounding Interest</span>
         </a>
         <!-- Navigation menu using dropdown-->
         <nav class="navigation" aria-label="Main navigation">
+            <!-- aria-current marks this link as the page the user is viewing. -->
             <a class="nav-button" href="index.html" aria-current="page">Home Page</a>
+            <!-- The browser opens and closes these menus; their shared name keeps one open at a time. -->
             <details class="dropdown" name="navigation">
                 <summary>Examples</summary>
                 <div class="dropdown-menu">
@@ -42,6 +48,7 @@
     </header>
 
     <main>
+        <!-- Put the introduction and the selected formula inside the mint box. -->
         <section class="hero" aria-labelledby="page-title">
             <div class="hero-copy">
                 <h1 id="page-title">Compounding <span>Interest</span></h1>
@@ -49,12 +56,16 @@
                     Learn how compounding interest and continuous compounding work.
                 </p>
             </div>
+            <!-- JavaScript shows one of these formula cards at a time. -->
             <div class="formula-slot">
+                <!-- Start with the regular compound interest formula visible. -->
                 <aside class="formula-card" id="compound-formula" aria-labelledby="compound-formula-heading">
                     <h2 id="compound-formula-heading">Compound interest formula</h2>
+                    <!-- aria-label reads the formula aloud; aria-hidden avoids reading its visual pieces twice. -->
                     <div class="equation" role="math" aria-label="A equals P times the quantity one plus r divided by n, raised to the power n times t">
                         <span aria-hidden="true"><var>A</var> = <var>P</var>(1 + <span class="fraction"><span><var>r</var></span><span><var>n</var></span></span>)<sup><var>nt</var></sup></span>
                     </div>
+                    <!-- Each dt is a formula letter; each dd explains what that letter means. -->
                     <dl class="formula-definitions">
                         <div><dt><var>A</var></dt><dd>Final amount</dd></div>
                         <div><dt><var>P</var></dt><dd>Starting amount</dd></div>
@@ -63,6 +74,7 @@
                         <div><dt><var>t</var></dt><dd>Time in years</dd></div>
                     </dl>
                 </aside>
+                <!-- Keep this formula hidden until the continuous topic is chosen. -->
                 <aside class="formula-card" id="continuous-formula" aria-labelledby="continuous-formula-heading" hidden>
                     <h2 id="continuous-formula-heading">Continuous compounding formula</h2>
                     <div class="equation" role="math" aria-label="A equals P times e raised to the power r times t">
@@ -79,14 +91,18 @@
             </div>
         </section>
 
+        <!-- Place the topic menu beside the introduction on wider screens. -->
         <div class="content-layout">
+            <!-- These buttons choose which introduction and formula the user sees. -->
             <aside class="topic-menu">
                 <div id="intro-menu" aria-label="Compounding introductions">
+                    <!-- Hovering, clicking, or keyboard focus calls showCompound() in index.js. -->
                     <button type="button" id="compound-tab" class="topic-tab selected"
                             aria-pressed="true" aria-controls="compound-intro"
                             onmouseover="showCompound()" onclick="showCompound()" onfocus="showCompound()">
                         Compounding Interest
                     </button>
+                    <!-- This button calls showContinuous() in the same three ways. -->
                     <button type="button" id="continuous-tab" class="topic-tab"
                             aria-pressed="false" aria-controls="continuous-intro"
                             onmouseover="showContinuous()" onclick="showContinuous()" onfocus="showContinuous()">
@@ -94,10 +110,13 @@
                     </button>
                 </div>
             </aside>
+            <!-- The two introduction sections use IDs so JavaScript can find them. -->
             <div class="intro-panels">
+                <!-- Show the regular compound interest introduction when the page first loads. -->
                 <div class="content intro-panel" id="compound-intro" role="region" aria-labelledby="compound-tab" tabindex="0">
                     <section class="lesson">
                         <div>
+                            <!-- Explain the meaning of regular compound interest. -->
                             <h2>What is Compounding Interest?</h2>
                             <p>
                                 Compounding interest is the process of earning interest
@@ -109,6 +128,7 @@
                     </section>
                     <section class="lesson">
                         <div>
+                            <!-- Explain how interest builds up and show the matching formula. -->
                             <h2>How Does Compounding Work?</h2>
                             <p>
                                 When you invest money, you earn interest on your initial
@@ -117,13 +137,14 @@
                                 are based on this new total. This compounding effect
                                 can significantly increase your wealth over time.
                             </p>
-                            <div class="equation" role="math" aria-label="A equals P times the quantity one plus r divided by n, raised to the power n times t">
+                    <div class="equation" role="math" aria-label="A equals P times the quantity one plus r divided by n, raised to the power n times t">
                                 <span aria-hidden="true"><var>A</var> = <var>P</var>(1 + <span class="fraction"><span><var>r</var></span><span><var>n</var></span></span>)<sup><var>nt</var></sup></span>
                             </div>
                         </div>
                     </section>
                     <section class="lesson example-lesson">
                         <div>
+                            <!-- Walk through a small example with annual compounding. -->
                             <h2>Example of Compounding Interest</h2>
                             <p>
                                 For example, if you invest $1,000 at an annual interest
@@ -133,6 +154,7 @@
                                 the $50 interest from the first year, resulting in a
                                 total of $1,102.50 after two years.
                             </p>
+                            <!-- sup raises the exponent above the rest of the formula. -->
                             <div class="worked-equation" role="math" aria-label="A equals one thousand times one point zero five squared, which equals one thousand one hundred two dollars and fifty cents">
                                 <span aria-hidden="true"><var>A</var> = 1,000(1.05)<sup>2</sup></span>
                                 <span aria-hidden="true">= $1,102.50</span>
@@ -141,9 +163,11 @@
                     </section>
                 </div>
 
+                <!-- Hide this introduction at first; the continuous button will reveal it. -->
                 <div class="content intro-panel" id="continuous-intro" role="region" aria-labelledby="continuous-tab" tabindex="0" hidden>
                     <section class="lesson">
                         <div>
+                            <!-- Explain how continuous compounding differs from fixed intervals. -->
                             <h2>What is Continuous Compounding?</h2>
                             <p>
                                 Continuous compounding models interest being added at
@@ -155,6 +179,7 @@
                     </section>
                     <section class="lesson">
                         <div>
+                            <!-- Explain the letters and the constant e used in this formula. -->
                             <h2>How Does Continuous Compounding Work?</h2>
                             <p>
                                 The formula is A = Pe<sup>rt</sup>. A is the final
@@ -162,13 +187,14 @@
                                 decimal, and t is the time in years. The number e is
                                 a mathematical constant, approximately 2.71828.
                             </p>
-                            <div class="equation" role="math" aria-label="A equals P times e raised to the power r times t">
+                    <div class="equation" role="math" aria-label="A equals P times e raised to the power r times t">
                                 <span aria-hidden="true"><var>A</var> = <var>P</var>e<sup><var>rt</var></sup></span>
                             </div>
                         </div>
                     </section>
                     <section class="lesson example-lesson">
                         <div>
+                            <!-- Show the final amount for a simple continuous compounding example. -->
                             <h2>Example of Continuous Compounding</h2>
                             <p>
                                 With $1,000 at an annual interest rate of 5%,

@@ -1,63 +1,73 @@
-/* Page layout */
+
+/* Keep the calculator page at a readable width and center it. */
 .calculator-page {
     max-width: 850px;
-    margin: 0 auto;
-    padding: 20px;/* Add some padding around the content */
+    margin: 0 auto; /* Center the page from left to right. */
+    padding: 20px;
 }
 
+/* Put the calculator inside a green box. */
 .calculator-box {
     background-color: #d7f2e4;
     padding: 20px;
     border-radius: 10px;
 }
 
+/* Style the main calculator heading. */
 .calculator-title {
-    margin: 0 0 15px;
+    margin: 0 0 15px; /* Leave 15px below the title. */
     font-size: 30px;
-    line-height: 38px;
+    line-height: 38px; /* Leave enough height for each line of the heading. */
     letter-spacing: normal;
     text-align: center;
 }
 
+/* Center the instructions and leave space below them. */
 .calculator-instruction {
     margin-bottom: 25px;
     text-align: center;
 }
 
+/* Highlight the current section in the navigation menu. */
 .current-section {
     background-color: #d7f2e4;
     border-radius: 6px;
 }
 
+/* Put the formula on a light background so it is easy to read. */
 .calculator-formula {
     background-color: #f2fcf7;
     padding: 15px;
     margin-bottom: 25px;
     border-radius: 5px;
     font-size: 26px;
-    line-height: 48px;
+    line-height: 48px; /* Leave room for the fraction and raised power. */
     text-align: center;
 }
 
+/* Make the raised power in the formula smaller than the main text. */
 .formula-power {
     font-size: 16px;
 }
 
-/* Each input is on its own line. */
+
+/* Leave space below each input and its label. */
 .calculator-field {
     margin-bottom: 15px;
 }
 
+/* Put each label above its input and make it bold. */
 .field-label {
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 5px; /* Leave a small gap before the input. */
     font-weight: bold;
 }
 
+/* Style the boxes where the visitor enters numbers. */
 .field-input {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #91b5a3;
+    padding: 10px; /* Add space between the number and the input edges. */
+    border: 1px solid #91b5a3; /* Draw a thin green line around the input. */
     border-radius: 5px;
     background-color: #ffffff;
     color: #123e3a;
@@ -65,60 +75,69 @@
     font-size: 16px;
 }
 
+/* Style the short reminder about entering the interest rate. */
 .field-hint {
-    margin: 5px 0;
+    margin: 5px 0; /* Add a small amount of space above and below the hint. */
     color: #45665f;
     font-size: 14px;
 }
 
-/* Buttons and result */
+
+/* Give both buttons the same size, spacing, and text style. */
 .calculator-button {
-    display: block;
-    width: 100%;
+    display: block; /* Put each button on its own line. */
+    width: 100%; /* Make each button fill the available width. */
     padding: 12px 18px;
-    margin-top: 10px;
+    margin-top: 10px; /* Leave space above the button. */
     border: 1px solid #123e3a;
     border-radius: 5px;
-    font-family: inherit;
+    font-family: inherit; /* Use the same font as the rest of the page. */
     font-size: 16px;
-    cursor: pointer;
+    cursor: pointer; /* Show a hand pointer when the mouse is over a button. */
 }
 
+/* Use a dark green background for the Calculate button. */
 .calculate-button {
     background-color: #123e3a;
     color: #ffffff;
 }
 
+/* Change the Calculate button color when the mouse is over it. */
 .calculate-button:hover {
     background-color: #20594e;
 }
 
+/* Use a white background for the Clear button. */
 .reset-button {
     background-color: #ffffff;
     color: #123e3a;
 }
 
+/* Style the result box that JavaScript shows after a calculation. */
 .calculator-result {
     background-color: #d6f1ef;
-    padding: 20px;
-    margin-top: 25px;
+    padding: 20px; /* Add space around the result. */
+    margin-top: 25px; /* Separate the result from the buttons. */
     border: 1px solid #9acac1;
     border-radius: 5px;
 }
 
+/* Style the heading above the calculated amount. */
 .result-title {
     margin: 0 0 10px;
     font-size: 18px;
 }
 
+/* Make the calculated amount large and easy to read. */
 .result-value {
-    display: block;
+    display: block; /* Put the amount on its own line. */
     font-size: 30px;
     font-weight: bold;
-    word-wrap: break-word;
+    word-wrap: break-word; /* Let a long amount continue onto another line. */
 }
 
+/* Style the reminder about rounding the answer. */
 .result-note {
-    margin: 10px 0 0;
+    margin: 10px 0 0; /* Leave a little space above the rounding note. */
     color: #45665f;
 }

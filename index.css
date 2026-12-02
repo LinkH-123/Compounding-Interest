@@ -1,276 +1,320 @@
-/* Basic page styles */
+/* Apply this sizing rule to every element. */
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Include padding and borders in the width and height. */
 }
 
+/* Hide elements that have the hidden attribute. */
 [hidden] {
-    display: none;
+    display: none; /* Do not show this element. */
 }
 
+/* Set the default page colors, font, and line spacing. */
 body {
-    margin: 0;
+    margin: 0; /* Remove the default space outside this element. */
     background-color: #f7fcf9;
     color: #123e3a;
-    font-family: Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font-family: Arial, sans-serif; /* Use Arial, or another sans-serif font if Arial is unavailable. */
+    font-size: 16px; /* Set the text size to 16 pixels. */
+    line-height: 1.6; /* Set the space used by each line of text. */
 }
 
+/* Use dark green text for links. */
 a {
     color: #123e3a;
 }
 
+/* Make letters in formulas use the same upright font as the other text. */
 var {
-    font-family: inherit;
-    font-style: normal;
+    font-family: inherit; /* Use the same font as the surrounding text. */
+    font-style: normal; /* Keep the text upright instead of italic. */
 }
 
-/* Navigation shared by every page */
+/* Size and center the heading and navigation at the top of every page. */
 .site-header {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    text-align: center;
+    max-width: 1200px; /* Stop this area from becoming wider than this size. */
+    margin: 0 auto; /* Remove vertical margins and center the box horizontally. */
+    padding: 20px; /* Add space inside this element. */
+    text-align: center; /* Choose how the text lines up inside the element. */
 }
 
+/* Style the site name that links back to the home page. */
 .brand {
-    display: block;
-    margin-bottom: 15px;
-    font-size: 20px;
-    font-weight: bold;
-    text-decoration: none;
+    display: block; /* Start this element on its own line. */
+    margin-bottom: 15px; /* Add space below this element. */
+    font-size: 20px; /* Set the text size to 20 pixels. */
+    font-weight: bold; /* Make the text bold. */
+    text-decoration: none; /* Remove the usual underline from links. */
 }
 
+/* Place the navigation items beside each other when there is room. */
 .nav-button, .dropdown {
-    display: inline-block;
-    vertical-align: top;
-    margin: 4px;
+    display: inline-block; /* Allow elements to sit beside each other while keeping their size. */
+    vertical-align: top; /* Choose how this element lines up with nearby text or boxes. */
+    margin: 4px; /* Set the space outside this element. */
 }
 
+/* Make the navigation links and dropdown headings easier to click. */
 .nav-button, .dropdown summary {
     padding: 10px;
-    border-radius: 5px;
+    border-radius: 5px; /* Round the corners. */
     text-decoration: none;
-    cursor: pointer;
+    cursor: pointer; /* Show a hand cursor to indicate this item can be clicked. */
 }
 
+/* Change the background when the mouse is over a navigation item. */
 .nav-button:hover, .dropdown summary:hover {
     background-color: #d6f1ef;
 }
 
+/* Highlight the section the user is currently visiting. */
 .current-section {
     background-color: #d7f2e4;
     border-radius: 5px;
 }
 
+/* Use each dropdown as the position reference for its menu. */
 .dropdown {
-    position: relative;
+    position: relative; /* Make this element the reference point for its positioned menu. */
     text-align: left;
 }
 
+/* Place the dropdown links in a white box below their heading. */
 .dropdown-menu {
-    position: absolute;
-    right: 0;
-    width: 245px;
+    position: absolute; /* Place the menu relative to its dropdown instead of the normal page flow. */
+    right: 0; /* Line up the right edge of the menu with its dropdown. */
+    width: 245px; /* Set how much horizontal space this element uses. */
     padding: 8px;
-    border: 1px solid #d7e8df;
+    border: 1px solid #d7e8df; /* Draw a thin border around this element. */
     border-radius: 5px;
     background-color: white;
-    z-index: 10;
+    z-index: 10; /* Keep the dropdown menu in front of other page content. */
 }
 
+/* Put each dropdown link on its own line. */
 .dropdown-menu a {
     display: block;
     padding: 10px;
     text-decoration: none;
 }
 
+/* Highlight a dropdown link when the mouse is over it. */
 .dropdown-menu a:hover {
     background-color: #d7f2e4;
 }
 
-/* Home page */
+/* Center the main content and keep it from becoming too wide. */
 main {
-    max-width: 1200px;
-    margin: 0 auto;
+    max-width: 1200px; /* Stop this area from becoming wider than this size. */
+    margin: 0 auto; /* Remove vertical margins and center the box horizontally. */
     padding: 20px;
 }
 
+/* Create the large mint green introduction box. */
 .hero {
     padding: 25px;
     background-color: #d7f2e4;
     border-radius: 10px;
-    overflow: hidden;
+    overflow: hidden; /* Keep floating content inside this box. */
 }
 
+/* Place the introduction text on the left side of the large box. */
 .hero-copy {
-    float: left;
+    float: left; /* Place this element on the left so nearby content can sit beside it. */
     width: 45%;
 }
 
+/* Set the default appearance of the main page heading. */
 h1 {
-    margin: 0;
-    font-size: 42px;
-    line-height: 1.2;
+    margin: 0; /* Remove the default space outside this element. */
+    font-size: 42px; /* Set the text size to 42 pixels. */
+    line-height: 1.2; /* Set the space used by each line of text. */
 }
 
+/* Put the second part of the home page heading on a new line. */
 .hero h1 span {
     display: block;
 }
 
+/* Style the short introduction below the home page heading. */
 .introduction {
-    font-size: 18px;
-    margin-top: 20px;
+    font-size: 18px; /* Set the text size to 18 pixels. */
+    margin-top: 20px; /* Add space above this element. */
 }
 
+/* Leave room on the left for the introduction text. */
 .formula-slot {
-    margin-left: 50%;
+    margin-left: 50%; /* Leave space on the left side of this element. */
 }
 
+/* Create a light box around the formula and its letter definitions. */
 .formula-card {
     padding: 20px;
-    border: 1px solid #a6d6c5;
+    border: 1px solid #a6d6c5; /* Draw a thin border around this element. */
     border-radius: 8px;
     background-color: #f2fcf7;
 }
 
+/* Style the smaller heading above each formula. */
 .formula-card h2 {
     font-size: 20px;
-    margin: 0 0 15px;
+    margin: 0 0 15px; /* Leave 15 pixels below this heading and no space on the other sides. */
 }
 
+/* Put formulas inside centered aqua boxes. */
 .equation {
     padding: 15px;
     background-color: #d6f1ef;
     border-radius: 5px;
-    font-size: 26px;
+    font-size: 26px; /* Set the text size to 26 pixels. */
     text-align: center;
 }
 
+/* Make the raised exponent text smaller than the main formula. */
 .equation sup {
     font-size: 16px;
 }
 
-/* Stack the top and bottom of a fraction. */
+/* Keep the top and bottom of a fraction together inside a line of text. */
 .fraction {
-    display: inline-block;
-    vertical-align: middle;
+    display: inline-block; /* Allow elements to sit beside each other while keeping their size. */
+    vertical-align: middle; /* Choose how this element lines up with nearby text or boxes. */
     font-size: 18px;
-    line-height: 1.2;
+    line-height: 1.2; /* Set the space used by each line of text. */
     text-align: center;
 }
 
+/* Put the top and bottom of a fraction on separate lines. */
 .fraction span {
     display: block;
     padding: 2px 4px;
 }
 
+/* Draw a line below the top number or letter of a fraction. */
 .fraction span:first-child {
-    border-bottom: 1px solid #123e3a;
+    border-bottom: 1px solid #123e3a; /* Draw a thin line under this element. */
 }
 
+/* Add space before the list that explains the formula letters. */
 .formula-definitions {
-    margin: 20px 0 0;
+    margin: 20px 0 0; /* Leave 20 pixels above this list and no space on the other sides. */
 }
 
+/* Leave a small space between definitions. */
 .formula-definitions div {
     margin-bottom: 8px;
 }
 
+/* Place each bold formula letter beside its meaning. */
 .formula-definitions dt {
-    float: left;
+    float: left; /* Place this element on the left so nearby content can sit beside it. */
     width: 20px;
     font-weight: bold;
 }
 
+/* Place each meaning to the right of its formula letter. */
 .formula-definitions dd {
-    margin-left: 30px;
+    margin-left: 30px; /* Leave space on the left side of this element. */
     color: #45665f;
 }
 
-/* Topic buttons and introductions */
+/* Leave space between the top box and the topic introductions. */
 .content-layout {
     margin-top: 30px;
-    overflow: hidden;
+    overflow: hidden; /* Keep floating content inside this box. */
 }
 
+/* Place the topic buttons on the left side of the introductions. */
 .topic-menu {
-    float: left;
+    float: left; /* Place this element on the left so nearby content can sit beside it. */
     width: 25%;
 }
 
+/* Style each button that chooses an introduction. */
 .topic-tab {
     display: block;
-    width: 100%;
+    width: 100%; /* Fill the width of the containing box. */
     padding: 15px;
     margin-bottom: 10px;
-    border: 1px solid #a6cbbb;
+    border: 1px solid #a6cbbb; /* Draw a thin border around this element. */
     border-radius: 5px;
     background-color: #f7fcf9;
     color: #123e3a;
-    font-family: inherit;
+    font-family: inherit; /* Use the same font as the surrounding text. */
     font-size: 16px;
     text-align: left;
-    cursor: pointer;
+    cursor: pointer; /* Show a hand cursor to indicate this item can be clicked. */
 }
 
+/* Highlight the topic under the mouse or the selected topic. */
 .topic-tab:hover, .selected {
     background-color: #d6f1ef;
 }
 
+/* Leave room on the left for the topic menu. */
 .intro-panels {
-    margin-left: 30%;
+    margin-left: 30%; /* Leave space on the left side of this element. */
 }
 
+/* Separate the introduction sections with space and a thin line. */
 .lesson {
     padding: 15px 0;
-    border-bottom: 1px solid #d7e8df;
+    border-bottom: 1px solid #d7e8df; /* Draw a thin line under this element. */
 }
 
+/* Style the heading of each introduction section. */
 .lesson h2 {
-    font-size: 22px;
-    margin: 0 0 10px;
+    font-size: 22px; /* Set the text size to 22 pixels. */
+    margin: 0 0 10px; /* Leave 10 pixels below this heading. */
 }
 
+/* Style the paragraph below each introduction heading. */
 .lesson p {
-    margin: 0 0 15px;
+    margin: 0 0 15px; /* Leave 15 pixels below this heading and no space on the other sides. */
     color: #45665f;
 }
 
+/* Style the formula that shows the worked example. */
 .worked-equation {
     font-size: 22px;
     margin-top: 15px;
 }
 
+/* Keep each part of a worked equation together when it fits. */
 .worked-equation span {
-    display: inline-block;
+    display: inline-block; /* Allow elements to sit beside each other while keeping their size. */
 }
 
-/* Stack the home page on small screens. */
+/* Use these changes only when the screen is 700 pixels wide or smaller. */
 @media (max-width: 700px) {
+    /* Keep dropdown menus in the page flow so they fit a small screen. */
     .dropdown-menu {
-        position: static;
+        position: static; /* Put the menu back into the normal page flow. */
         width: 220px;
     }
 
+    /* Use less space inside the top box on small screens. */
     .hero {
         padding: 20px;
     }
 
+    /* Stack the introduction text and topic menu on small screens. */
     .hero-copy, .topic-menu {
-        float: none;
-        width: 100%;
+        float: none; /* Stop floating so this element can stack with the other content. */
+        width: 100%; /* Fill the width of the containing box. */
     }
 
+    /* Remove the left column gap and add space above the next section. */
     .formula-slot, .intro-panels {
-        margin-left: 0;
+        margin-left: 0; /* Remove the left gap used by the desktop columns. */
         margin-top: 20px;
     }
 
+    /* Use a smaller home page heading on small screens. */
     .hero h1 {
-        font-size: 32px;
+        font-size: 32px; /* Set the text size to 32 pixels. */
     }
 
+    /* Use less space inside the formula card on small screens. */
     .formula-card {
         padding: 15px;
     }
